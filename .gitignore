@@ -1,0 +1,10 @@
+bin/
+obj/
+.linux-smoke/
+third_party/dxc-linux/
+# NVIDIA's DLSS SDK license forbids redistributing the SDK on its own or in an open-source repo.
+third_party/DLSS/
+native/*/build/
+*.tmp
+.locks/
+.linux-smoke-*/

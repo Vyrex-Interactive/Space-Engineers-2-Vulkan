@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <NoWarn>CS0649</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(SE2Bin)' == ''">
+    <SE2Bin>/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2</SE2Bin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../VkContext.cs" Link="VkContext.cs" />
+    <Compile Include="../../VkMemoryAllocator.cs" Link="VkMemoryAllocator.cs" />
+    <Compile Include="../../VkSync.cs" Link="VkSync.cs" />
+    <Compile Include="../../VkPipelineFactory.cs" Link="VkPipelineFactory.cs" />
+    <Compile Include="../../VkOwnedResources.cs" Link="VkOwnedResources.cs" />
+    <Compile Include="../../VkResourceTable.cs" Link="VkResourceTable.cs" />
+    <Compile Include="../../VkResourceHandle.cs" Link="VkResourceHandle.cs" />
+    <Compile Include="../../VkStandIn.cs" Link="VkStandIn.cs" />
+    <Compile Include="../../VkStandalone.cs" Link="VkStandalone.cs" />
+    <Compile Include="../../VkStandaloneResources.cs" Link="VkStandaloneResources.cs" />
+    <Compile Include="../../VkStandaloneLists.cs" Link="VkStandaloneLists.cs" />
+    <Compile Include="../../VkStandaloneDescriptors.cs" Link="VkStandaloneDescriptors.cs" />
+    <Compile Include="../../VkFormats.cs" Link="VkFormats.cs" />
+    <Compile Include="../../D3D12CallNames.cs" Link="D3D12CallNames.cs" />
+    <Compile Include="../../VkStandaloneRayTracing.cs" Link="VkStandaloneRayTracing.cs" />
+    <Compile Include="../../VkStandalonePipelines.cs" Link="VkStandalonePipelines.cs" />
+    <Compile Include="../../VkAccelerationStructures.cs" Link="VkAccelerationStructures.cs" />
+    <Compile Include="../../VkStateObject.cs" Link="VkStateObject.cs" />
+    <Compile Include="../../Shaders/SpirvFunctionMemory.cs" Link="SpirvFunctionMemory.cs" />
+    <Reference Include="VRage.Render12"><HintPath>$(SE2Bin)/VRage.Render12.dll</HintPath></Reference>
+    <Reference Include="Vortice.Direct3D12"><HintPath>$(SE2Bin)/Vortice.Direct3D12.dll</HintPath></Reference>
+    <Reference Include="Vortice.DirectX"><HintPath>$(SE2Bin)/Vortice.DirectX.dll</HintPath></Reference>
+    <Reference Include="Vortice.DXGI"><HintPath>$(SE2Bin)/Vortice.DXGI.dll</HintPath></Reference>
+    <Reference Include="Vortice.Mathematics"><HintPath>$(SE2Bin)/Vortice.Mathematics.dll</HintPath></Reference>
+    <Reference Include="SharpGen.Runtime"><HintPath>$(SE2Bin)/SharpGen.Runtime.dll</HintPath></Reference>
+    <Reference Include="SharpGen.Runtime.COM"><HintPath>$(SE2Bin)/SharpGen.Runtime.COM.dll</HintPath></Reference>
+    <Reference Include="VRage.Library"><HintPath>$(SE2Bin)/VRage.Library.dll</HintPath></Reference>
+    <PackageReference Include="Vortice.Vulkan" Version="3.0.3" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Publicize Include="VRage.Render12" />
+  </ItemGroup>
+</Project>

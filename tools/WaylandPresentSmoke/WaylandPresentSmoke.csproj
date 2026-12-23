@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../VkContext.cs" Link="VkContext.cs" />
+    <Compile Include="../../SdlVulkanSurface.cs" Link="SdlVulkanSurface.cs" />
+    <Compile Include="../../VulkanSwapchain.cs" Link="VulkanSwapchain.cs" />
+    <Compile Include="../../VulkanColorTarget.cs" Link="VulkanColorTarget.cs" />
+    <Compile Include="../../GameVulkanHdrEncode.cs" Link="GameVulkanHdrEncode.cs" />
+    <Compile Include="../../GameVulkanHdrCompositeCheck.cs" Link="GameVulkanHdrCompositeCheck.cs" />
+    <Compile Include="../../Shaders/SpirvCompiler.cs" Link="SpirvCompiler.cs" />
+    <PackageReference Include="Vortice.Vulkan" Version="3.0.3" />
+  </ItemGroup>
+</Project>

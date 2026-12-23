@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<PlatformTarget>x64</PlatformTarget>
+		<LangVersion>13</LangVersion>
+		<Nullable>disable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>SE2VK</RootNamespace>
+		<AssemblyName>SE2VK</AssemblyName>
+		<OutputPath>bin\$(Configuration)\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!-- PluginHost resolves dependencies from the plugin's own folder. -->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<!-- Tool and native build outputs contain stale SharpGen/Vortice DLLs that MSBuild would otherwise resolve against. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);tools\**;native\**;third_party\**</DefaultItemExcludes>
+		<Version>0.1.0</Version>
+		<Product>SE2VK</Product>
+		<Description>Native Vulkan renderer backend for Space Engineers 2</Description>
+		<Company>yellow51</Company>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(SE2Bin)' == '' And Exists('/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2')">
+		<SE2Bin>/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2</SE2Bin>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(SE2Bin)' == ''">
+		<SE2Bin>G:\SteamLibrary\steamapps\common\SpaceEngineers2\Game2</SE2Bin>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="VRage.Core"><HintPath>$(SE2Bin)\VRage.Core.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="VRage.DCS"><HintPath>$(SE2Bin)\VRage.DCS.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="VRage.Library"><HintPath>$(SE2Bin)\VRage.Library.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="VRage.Render12"><HintPath>$(SE2Bin)\VRage.Render12.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="VRage.Core.Game"><HintPath>$(SE2Bin)\VRage.Core.Game.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Game2.Simulation"><HintPath>$(SE2Bin)\Game2.Simulation.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Game2.Client"><HintPath>$(SE2Bin)\Game2.Client.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="VRage.Render"><HintPath>$(SE2Bin)\VRage.Render.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Vortice.Direct3D12"><HintPath>$(SE2Bin)\Vortice.Direct3D12.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Vortice.Dxc"><HintPath>$(SE2Bin)\Vortice.Dxc.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Vortice.DXGI"><HintPath>$(SE2Bin)\Vortice.DXGI.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Vortice.DirectX"><HintPath>$(SE2Bin)\Vortice.DirectX.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Vortice.Mathematics"><HintPath>$(SE2Bin)\Vortice.Mathematics.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="SharpGen.Runtime"><HintPath>$(SE2Bin)\SharpGen.Runtime.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="SharpGen.Runtime.COM"><HintPath>$(SE2Bin)\SharpGen.Runtime.COM.dll</HintPath><Private>False</Private></Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+		<Publicize Include="VRage.Render12" />
+		<Publicize Include="Game2.Client" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Lib.Harmony" Version="2.4.2" />
+		<PackageReference Include="Vortice.Vulkan" Version="3.0.3" />
+	</ItemGroup>
+</Project>

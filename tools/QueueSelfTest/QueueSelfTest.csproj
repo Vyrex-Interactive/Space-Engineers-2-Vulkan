@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <NoWarn>CS0649</NoWarn>
+    <Root Condition="'$(Root)' == ''">../..</Root>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(SE2Bin)' == ''">
+    <SE2Bin>/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2</SE2Bin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../VkQueues.cs;../../VkQueries.cs" />
+    <Compile Include="$(Root)/VkContext.cs;$(Root)/VkMemoryAllocator.cs;$(Root)/VkSync.cs;$(Root)/VkOwnedResources.cs" />
+    <Compile Include="$(Root)/VkResourceTable.cs;$(Root)/VkResourceHandle.cs;$(Root)/VkStandIn.cs;$(Root)/VkStandalone.cs;$(Root)/VkStandaloneResources.cs;$(Root)/VkStandaloneLists.cs;$(Root)/VkStandaloneDescriptors.cs;$(Root)/VkFormats.cs;$(Root)/D3D12CallNames.cs" />
+    <Reference Include="VRage.Render12"><HintPath>$(SE2Bin)/VRage.Render12.dll</HintPath></Reference>
+    <Reference Include="Vortice.Direct3D12"><HintPath>$(SE2Bin)/Vortice.Direct3D12.dll</HintPath></Reference>
+    <Reference Include="Vortice.DirectX"><HintPath>$(SE2Bin)/Vortice.DirectX.dll</HintPath></Reference>
+    <Reference Include="Vortice.DXGI"><HintPath>$(SE2Bin)/Vortice.DXGI.dll</HintPath></Reference>
+    <Reference Include="Vortice.Mathematics"><HintPath>$(SE2Bin)/Vortice.Mathematics.dll</HintPath></Reference>
+    <Reference Include="SharpGen.Runtime"><HintPath>$(SE2Bin)/SharpGen.Runtime.dll</HintPath></Reference>
+    <Reference Include="SharpGen.Runtime.COM"><HintPath>$(SE2Bin)/SharpGen.Runtime.COM.dll</HintPath></Reference>
+    <Reference Include="VRage.Library"><HintPath>$(SE2Bin)/VRage.Library.dll</HintPath></Reference>
+    <PackageReference Include="Vortice.Vulkan" Version="3.0.3" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Publicize Include="VRage.Render12" />
+  </ItemGroup>
+</Project>

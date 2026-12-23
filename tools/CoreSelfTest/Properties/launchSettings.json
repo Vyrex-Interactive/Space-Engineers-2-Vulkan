@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "CoreSelfTest": {
+      "commandName": "Project",
+      "environmentVariables": { "DOTNET_ReadyToRun": "0" }
+    }
+  }
+}
