@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
+using Keen.Game2.Client.GameSystems.CameraSystems;
 using Keen.VRage.Core.Platform;
 using Keen.VRage.Core.Render;
 using Keen.VRage.Render12.Core;
@@ -59,6 +60,9 @@ internal static class NativeGamePresentPatch
             var constructor = AccessTools.Constructor(typeof(SwapChain),
                 new[] { typeof(RenderDisplaySettings).MakeByRefType(), typeof(IPlatformWindows) });
             Lifetime.Patch(constructor, prefix: new HarmonyMethod(typeof(NativeGamePresentPatch), nameof(CreatePrefix)));
+            foreach (string update in new[] { "Init", "OnRenderOptionsChanged" })
+                Lifetime.Patch(AccessTools.Method(typeof(CameraComponent), update),
+                    postfix: new HarmonyMethod(typeof(NativeGamePresentPatch), nameof(CameraPostfix)));
         }
         catch
         {
@@ -67,6 +71,7 @@ internal static class NativeGamePresentPatch
             Lifetime.UnpatchAll(Lifetime.Id);
             throw;
         }
+        HudSizePatch.Apply(Lifetime);
         Plugin.Log("Native Vulkan presentation hooks installed. Set SE2VK_NATIVE_PRESENT=0 to use the game's swapchain.");
     }
 
@@ -258,6 +263,10 @@ internal static class NativeGamePresentPatch
         settings.Resolution = size;
         return settings;
     }
+
+    // The camera reads the saved option, which keeps the logical size, so HUD markers landed at 1/1.4 of their position.
+    private static void CameraPostfix(CameraComponent __instance) =>
+        __instance.Resolution = __instance._renderContracts.GetRenderSystem().DisplaySettings.Resolution;
 
     private static void ChangeMode(SwapChain swapchain, RenderDisplaySettings settings)
     {

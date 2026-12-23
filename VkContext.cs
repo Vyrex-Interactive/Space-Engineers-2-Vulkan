@@ -263,16 +263,14 @@ internal sealed unsafe class VkContext : IDisposable
             if (props.properties.apiVersion < VK_API_VERSION_1_3 ||
                 (Surface.Handle != 0 && !HasSurfaceQueues(pd)))
                 continue;
-            if (adapter is not { } requested)
+            int rank = props.properties.deviceType switch { VkPhysicalDeviceType.DiscreteGpu => 3, VkPhysicalDeviceType.Cpu => 1, _ => 2 };
+            if (rank > bestRank)
             {
-                int rank = props.properties.deviceType == VkPhysicalDeviceType.DiscreteGpu ? 2 : 1;
-                if (rank > bestRank)
-                {
-                    bestRank = rank;
-                    PhysicalDevice = pd;
-                }
-                continue;
+                bestRank = rank;
+                PhysicalDevice = pd;
             }
+            if (adapter is not { } requested)
+                continue;
             if (id.deviceLUIDValid && luid == requested.Luid)
             {
                 PhysicalDevice = pd;
@@ -284,17 +282,21 @@ internal sealed unsafe class VkContext : IDisposable
                 matches.Add((pd, name));
         }
 
+        if (PhysicalDevice.Handle == 0)
+            throw new InvalidOperationException("No Vulkan 1.3 device has graphics and presentation queues for this window.");
         if (adapter is not { } preference)
+            return;
+        // The Windows bridge shares memory with the game's D3D12 device, so there it must be the same GPU.
+        if (matches.Count == 0 && OperatingSystem.IsWindows())
+            throw new InvalidOperationException($"No Vulkan GPU matches '{preference.Description}' (PCI {preference.VendorId:X4}:{preference.DeviceId:X4}, LUID {preference.Luid:X16}).");
+
+        if (matches.Count == 0)
         {
-            if (PhysicalDevice.Handle == 0)
-                throw new InvalidOperationException("No Vulkan 1.3 device has graphics and presentation queues for this window.");
+            _log($"no Vulkan GPU matches '{preference.Description}' (PCI {preference.VendorId:X4}:{preference.DeviceId:X4}), using the best one found");
             return;
         }
-        if (matches.Count != 1)
-            throw new InvalidOperationException($"No unique Vulkan GPU matches '{preference.Description}' (PCI {preference.VendorId:X4}:{preference.DeviceId:X4}, LUID {preference.Luid:X16}). Found {matches.Count} PCI matches.");
-
         PhysicalDevice = matches[0].Device;
-        _log($"selected '{matches[0].Name}' by unique PCI vendor and device IDs");
+        _log($"selected '{matches[0].Name}' by PCI vendor and device IDs, first of {matches.Count}");
     }
 
     private bool HasSurfaceQueues(VkPhysicalDevice device)

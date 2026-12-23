@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace SE2VK.Vendor;
@@ -18,11 +19,14 @@ internal static class DlssDownload
     private const string Url = "https://raw.githubusercontent.com/NVIDIA/DLSS/9981c6350dc58c0ce21f024fd65e31e851c31689/lib/Linux_x86_64/rel/" + FileName;
     private const string Sha256 = "30982c937afed85c96b8d313323de9a650a2eec6de1bb0f714b21750f4ce98f6";
 
+    private static readonly CancellationTokenSource Exit = new();
     private static Task _task = Task.CompletedTask;
 
     internal static void Start(string folder) => _task = Task.Run(() => Fetch(folder));
 
     internal static void Wait() => _task.Wait();
+
+    internal static void Cancel() => Exit.Cancel();
 
     private static async Task Fetch(string folder)
     {
@@ -34,7 +38,7 @@ internal static class DlssDownload
         {
             Plugin.Log("Native DLSS: downloading NVIDIA's DLSS library (57 MB) from github.com/NVIDIA/DLSS.");
             using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3) };
-            byte[] data = await http.GetByteArrayAsync(Url);
+            byte[] data = await http.GetByteArrayAsync(Url, Exit.Token);
             if (!Convert.ToHexString(SHA256.HashData(data)).Equals(Sha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("the checksum does not match");
             await File.WriteAllBytesAsync(part, data);

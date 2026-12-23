@@ -13,7 +13,7 @@
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<!-- Tool and native build outputs contain stale SharpGen/Vortice DLLs that MSBuild would otherwise resolve against. -->
 		<DefaultItemExcludes>$(DefaultItemExcludes);tools\**;native\**;third_party\**</DefaultItemExcludes>
-		<Version>0.1.0</Version>
+		<Version>0.1.1</Version>
 		<Product>SE2VK</Product>
 		<Description>Native Vulkan renderer backend for Space Engineers 2</Description>
 		<Company>yellow51</Company>

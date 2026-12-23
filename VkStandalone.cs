@@ -6,7 +6,7 @@ using Vortice.Vulkan;
 namespace SE2VK;
 
 /// <summary>
-/// SE2VK_NO_D3D12=1: Render12 runs on stand-in COM objects over <see cref="VkContext"/>.
+/// On by default on Linux, off with SE2VK_NO_D3D12=0: Render12 runs on stand-in COM objects over <see cref="VkContext"/>.
 /// Each area fills its slots in its own file, by implementing its partial methods below.
 /// </summary>
 internal static unsafe partial class VkStandalone
@@ -51,12 +51,15 @@ internal static unsafe partial class VkStandalone
     [UnmanagedCallersOnly]
     private static int CheckFeatureSupport(nint self, Feature feature, uint* data, uint size)
     {
-        bool rays = VkStandIn.State<VkContext>(self).HasExtension("VK_KHR_ray_tracing_pipeline");
-        // shortcut: 32-wide waves are NVIDIA's; read the subgroup size range when AMD or Intel is tested.
+        var context = VkStandIn.State<VkContext>(self);
+        bool rays = context.HasExtension("VK_KHR_ray_tracing_pipeline");
+        var waves = new VkPhysicalDeviceVulkan13Properties();
+        var properties = new VkPhysicalDeviceProperties2 { pNext = &waves };
+        context.InstanceApi.vkGetPhysicalDeviceProperties2(context.PhysicalDevice, &properties);
         uint[] values = feature switch
         {
             Feature.Options => [1, 1, 2, 4, 3, 0, 1, 1, 3, 40, 0, 0, 0, 1, 2],
-            Feature.Options1 => [1, 32, 32, 16320, 1, 1],
+            Feature.Options1 => [1, waves.minSubgroupSize, waves.maxSubgroupSize, 16320, 1, 1],
             // Copy-queue timestamps are off: vkCmdCopyQueryPoolResults needs a graphics or compute queue.
             Feature.Options3 => [0, 1, 0xF, 2, 1],
             Feature.Options5 => [1, 0, rays ? 12u : 0],

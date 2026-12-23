@@ -10,7 +10,7 @@ using Vortice.DXGI;
 
 namespace SE2VK;
 
-/// <summary>SE2VK_NO_D3D12=1: Render12 gets a stand-in device wherever it would create a D3D12 one.</summary>
+/// <summary>On by default on Linux, off with SE2VK_NO_D3D12=0: Render12 gets a stand-in device wherever it would create a D3D12 one.</summary>
 internal static class NoD3D12Patch
 {
     private static VkStandIn _device;
