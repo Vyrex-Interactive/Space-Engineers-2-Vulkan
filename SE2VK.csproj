@@ -22,6 +22,9 @@
 	<PropertyGroup Condition="'$(SE2Bin)' == '' And Exists('/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2')">
 		<SE2Bin>/mnt/crucialp3/SteamLibrary/steamapps/common/SpaceEngineers2/Game2</SE2Bin>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(SE2Bin)' == '' And Exists('$(HOME)/.local/share/Steam/steamapps/common/SpaceEngineers2/Game2')">
+		<SE2Bin>$(HOME)/.local/share/Steam/steamapps/common/SpaceEngineers2/Game2</SE2Bin>
+	</PropertyGroup>
 	<PropertyGroup Condition="'$(SE2Bin)' == ''">
 		<SE2Bin>G:\SteamLibrary\steamapps\common\SpaceEngineers2\Game2</SE2Bin>
 	</PropertyGroup>

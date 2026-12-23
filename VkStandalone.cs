@@ -11,7 +11,7 @@ namespace SE2VK;
 /// </summary>
 internal static unsafe partial class VkStandalone
 {
-    internal static readonly bool Enabled = Environment.GetEnvironmentVariable("SE2VK_NO_D3D12") == "1";
+    internal static readonly bool Enabled = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("SE2VK_NO_D3D12") != "0";
 
     internal static Action<string> Log { get; private set; }
 

@@ -4,7 +4,7 @@ Copyright (c) 2026 Vyrex Interactive LLC. All rights reserved.
 
 ## 1. Definitions
 * **"Software"** refers to the Space Engineers 2 Native Vulkan RHI plugin, including all compiled binaries, shaders, configuration files, and accompanying source code hosted in the Official Repository.
-* **"Official Repository"** refers exclusively to the official GitHub repository owned and maintained by Vyrex Interactive LLC (and its authorized developer account, `yellow51`).
+* **"Official Repository"** refers exclusively to the official GitHub repository owned and maintained by Vyrex Interactive LLC (and its authorized developer account, `yellow5111`).
 * **"Proprietary Core"** refers to all underlying Rendering Hardware Interface (RHI) architecture, libraries, shaders, algorithms, and source code derived from or belonging to **Vyrex Engine 2**, owned exclusively by Vyrex Interactive LLC.
 * **"Host Game"** refers to *Space Engineers 2*, developed and published by Keen Software House s.r.o.
 

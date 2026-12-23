@@ -51,6 +51,7 @@ internal static unsafe class DlssNativePatch
         Patch(harmony, AccessTools.Method(typeof(DLSSContext), nameof(DLSSContext.Initialize)), nameof(Create));
         Patch(harmony, AccessTools.Method(typeof(DLSSContext), nameof(DLSSContext.Dispatch)), nameof(Evaluate));
         Patch(harmony, typeof(DLSSContext).GetMethods(AccessTools.all).Single(m => m.Name.EndsWith(".OnGPUDispose")), nameof(Release));
+        DlssDownload.Start(System.IO.Path.GetDirectoryName(typeof(Plugin).Assembly.Location)!);
         Plugin.Log("Native DLSS hooks installed (SE2VKNgx on Vulkan).");
     }
 
@@ -69,6 +70,7 @@ internal static unsafe class DlssNativePatch
         __result = null;
         try
         {
+            DlssDownload.Wait();
             Check(Vulkan.vkInitialize(), "initialize Vulkan");
             // Init runs before CoreSystems.DeviceWrap is set, so VkGameDevice.Current is not usable yet.
             using var interop = new Vkd3dInterop(_gameDevice);
