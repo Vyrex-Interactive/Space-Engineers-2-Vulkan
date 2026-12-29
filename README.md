@@ -6,7 +6,7 @@ A native Vulkan Rendering Hardware Interface (RHI) plugin for *Space Engineers 2
 
 ## Requirements
 
-* **Linux.** The native renderer runs on Linux only for now. Do not install it on Windows yet.
+* **Linux.** The native renderer runs on Linux only for now. On Windows the plugin does nothing and the game's own renderer stays in use.
 * The [SE2 Plugin Loader](https://se2pl.dev) for Linux, version 1.0.17 or newer.
 * A current graphics driver with Vulkan 1.3 and ray tracing. Tested on an NVIDIA RTX 5090. AMD and Intel cards are untested.
 * glibc 2.38 or newer, such as Ubuntu 24.04, Fedora 39 or a current Arch.

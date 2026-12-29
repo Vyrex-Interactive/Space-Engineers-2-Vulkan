@@ -50,7 +50,13 @@ public sealed unsafe class SpirvCompiler
         string assembly = Path.GetDirectoryName(typeof(SpirvCompiler).Assembly.Location);
         string bundled = Path.Combine(assembly, "dxc-linux/bin/dxc");
         if (File.Exists(bundled))
+        {
+            // Zip installs, such as the SE2 Plugin Loader's, drop the execute bit.
+            UnixFileMode mode = File.GetUnixFileMode(bundled);
+            if (!mode.HasFlag(UnixFileMode.UserExecute))
+                File.SetUnixFileMode(bundled, mode | UnixFileMode.UserExecute);
             return bundled;
+        }
 
         string development = Path.GetFullPath(Path.Combine(assembly, "../../third_party/dxc-linux/bin/dxc"));
         return File.Exists(development) ? development : "dxc";

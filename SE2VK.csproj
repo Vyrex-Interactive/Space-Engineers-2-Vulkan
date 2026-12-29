@@ -13,7 +13,7 @@
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<!-- Tool and native build outputs contain stale SharpGen/Vortice DLLs that MSBuild would otherwise resolve against. -->
 		<DefaultItemExcludes>$(DefaultItemExcludes);tools\**;native\**;third_party\**</DefaultItemExcludes>
-		<Version>0.1.1</Version>
+		<Version>0.1.3</Version>
 		<Product>SE2VK</Product>
 		<Description>Native Vulkan renderer backend for Space Engineers 2</Description>
 		<Company>yellow51</Company>
@@ -57,4 +57,15 @@
 		<PackageReference Include="Lib.Harmony" Version="2.4.2" />
 		<PackageReference Include="Vortice.Vulkan" Version="3.0.3" />
 	</ItemGroup>
+    <!-- The se2pl.dev builder runs Windows and cannot build the Linux libraries, so it takes them from the release. -->
+    <Target Name="AddLinuxNatives" AfterTargets="Build" Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+        <PropertyGroup>
+            <NativesZip>SE2VK-natives-0.1.3-linux-x64.zip</NativesZip>
+            <NativesUrl Condition="'$(NativesUrl)' == ''">https://github.com/Vyrex-Interactive/Space-Engineers-2-Vulkan/releases/download/v0.1.3/$(NativesZip)</NativesUrl>
+        </PropertyGroup>
+        <DownloadFile SourceUrl="$(NativesUrl)" DestinationFolder="$(IntermediateOutputPath)" DestinationFileName="$(NativesZip)" Retries="3" />
+        <VerifyFileHash File="$(IntermediateOutputPath)$(NativesZip)" Hash="5b536c4a8f183e72b2249cc176922f3049a7eaf371c9577f5a9de04a722ec52f" />
+        <Unzip SourceFiles="$(IntermediateOutputPath)$(NativesZip)" DestinationFolder="$(OutDir)" />
+        <Copy SourceFiles="README.md;LICENSE.md" DestinationFolder="$(OutDir)" />
+    </Target>
 </Project>

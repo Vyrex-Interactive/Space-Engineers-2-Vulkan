@@ -16,6 +16,11 @@ public class Plugin : IPlugin, IDisposable
 
     public Plugin()
     {
+        if (!OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("SE2VK_WINDOWS") != "1")
+        {
+            Log("SE2VK runs on Linux only for now. The game's own renderer stays in use.");
+            return;
+        }
         try
         {
             // Render12 is not loaded yet when plugins are constructed; load it so its types can be patched.
