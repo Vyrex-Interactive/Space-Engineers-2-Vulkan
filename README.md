@@ -15,7 +15,7 @@ A native Vulkan Rendering Hardware Interface (RHI) plugin for *Space Engineers 2
 
 ## Installation & Building
 
-To ensure security, integrity, and license compliance, this plugin must **only** be obtained directly from this official GitHub repository:
+To ensure security, integrity, and license compliance, this plugin must **only** be obtained directly from this official GitHub repository or through the SE2 Plugin Loader catalog at [se2pl.dev](https://se2pl.dev/plugins/se2vk):
 
 1. **Automated Plugin Loaders:** Supported plugin launchers may fetch releases or trigger local source builds directly from this GitHub repository URL.
 2. **Manual Installation:** Download the latest archive from the [Releases](../../releases) tab and unpack it anywhere. In the SE2 Plugin Loader press **ADD PLUGIN** and pick `SE2VK.dll` in the unpacked folder. Keep all files of that folder together.

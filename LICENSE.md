@@ -13,6 +13,7 @@ Subject to strict compliance with the terms of this License, Vyrex Interactive L
 1. View and inspect the Software's source code on the Official Repository for educational and transparency purposes.
 2. Download, compile, and execute the Software locally on your personal machine solely for use as a plugin with a legitimately owned copy of the Host Game.
 3. **Authorized Launcher & Automated Build Exception:** Automated plugin loaders, community installers, and local build tools are strictly permitted to fetch official releases or clone and compile the Software locally for an end user **ONLY if pulled directly from the Official Repository on GitHub** without modification, caching, or re-hosting on third-party servers.
+4. **SE2 Plugin Loader Catalog:** Vyrex Interactive LLC authorizes se2pl.dev to build, host and distribute the Software through the SE2 Plugin Loader catalog.
 
 ## 3. Strict Restrictions
 Because this Software incorporates proprietary technology from **Vyrex Engine 2**, all rights not expressly granted in Section 2 are reserved. You shall NOT, directly or indirectly:
